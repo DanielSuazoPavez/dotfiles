@@ -16,7 +16,13 @@
       "commit": "5dcddb1e48d3776f930036ec08d99f55a131adfa",
       "round": 0,
       "phase": "manual",
-      "level": "medium"
+      "level": "medium",
+      "triaged": {
+        "verdict": "dismissed",
+        "at": "2026-12-02",
+        "head": "d11e457d246f3530b82f5c522ab9bcd8edb9d3eb",
+        "note": "unreached: only an apt machine with zram-tools or a failed zypper remove hits the unit-file gate; no machine runs that path"
+      }
     },
     {
       "path": "scripts/swap-setup.sh:125",
@@ -28,7 +34,13 @@
       "commit": "5dcddb1e48d3776f930036ec08d99f55a131adfa",
       "round": 0,
       "phase": "manual",
-      "level": "medium"
+      "level": "medium",
+      "triaged": {
+        "verdict": "dismissed",
+        "at": "2026-12-02",
+        "head": "d11e457d246f3530b82f5c522ab9bcd8edb9d3eb",
+        "note": "plan rejected a committed swap-setup test: behavior is host-dependent; the stubbed-sudo run covers isolation"
+      }
     },
     {
       "path": "scripts/swap-setup.sh:170",
@@ -40,7 +52,13 @@
       "commit": "5dcddb1e48d3776f930036ec08d99f55a131adfa",
       "round": 0,
       "phase": "manual",
-      "level": "medium"
+      "level": "medium",
+      "triaged": {
+        "verdict": "filed",
+        "at": "2026-12-02",
+        "head": "d11e457d246f3530b82f5c522ab9bcd8edb9d3eb",
+        "note": "swap-zram-restart-guard"
+      }
     },
     {
       "path": "scripts/swap-setup.sh:187",
@@ -52,7 +70,13 @@
       "commit": "5dcddb1e48d3776f930036ec08d99f55a131adfa",
       "round": 0,
       "phase": "manual",
-      "level": "medium"
+      "level": "medium",
+      "triaged": {
+        "verdict": "filed",
+        "at": "2026-12-02",
+        "head": "d11e457d246f3530b82f5c522ab9bcd8edb9d3eb",
+        "note": "swap-zram-restart-guard"
+      }
     },
     {
       "path": "scripts/swap-setup.sh:170",
@@ -64,7 +88,13 @@
       "commit": "5dcddb1e48d3776f930036ec08d99f55a131adfa",
       "round": 0,
       "phase": "manual",
-      "level": "medium"
+      "level": "medium",
+      "triaged": {
+        "verdict": "filed",
+        "at": "2026-12-02",
+        "head": "d11e457d246f3530b82f5c522ab9bcd8edb9d3eb",
+        "note": "swap-zram-restart-guard"
+      }
     },
     {
       "path": "scripts/swap-setup.sh:126",
@@ -76,7 +106,13 @@
       "commit": "5dcddb1e48d3776f930036ec08d99f55a131adfa",
       "round": 0,
       "phase": "manual",
-      "level": "medium"
+      "level": "medium",
+      "triaged": {
+        "verdict": "dismissed",
+        "at": "2026-12-02",
+        "head": "d11e457d246f3530b82f5c522ab9bcd8edb9d3eb",
+        "note": "unreached: only an apt machine with zram-tools or a failed zypper remove hits the unit-file gate; no machine runs that path"
+      }
     }
   ],
   "pending": [],

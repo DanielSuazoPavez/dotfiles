@@ -121,6 +121,18 @@
       "created_at": "2026-08-16",
       "updated_at": "2026-08-16",
       "notes": "Deferred from the keybind-mnemonics branch by user decision. docs/KEYBIND-MNEMONICS.md defines a core letter set (h/j/k/l, r, n, x) that nothing enforces automatically -- check-keybind-collisions.py covers overlap, check-keymap-docs.py covers key-set drift, neither covers meaning. A checker would also need to keep the deviation table's file:line citations honest; four of them drifted during this branch's own rebinds and were only caught by a manual sweep. Caveat from .claude/rules/workflow/script-first.md: a script encoding the charter's rules is a second source of truth -- single-source it from the doc or accept the sync burden."
+    },
+    {
+      "id": "swap-zram-restart-guard",
+      "priority": "P1",
+      "title": "Guard the zram restart in swap-setup.sh against swapoff under memory pressure",
+      "created_at": "2026-12-02",
+      "updated_at": "2026-12-02",
+      "source": "task:swap-zram-setup",
+      "notes": "Medium review (code-reviewer + goal-verifier) of swap-zram-setup: setup_zram (scripts/swap-setup.sh:170) restarts systemd-zram-setup@zram0 after a conf change even when retire_zram_service refused for low RAM; the generated dev-zram0.swap Requires= the setup unit, so the restart likely swapoffs zram0 unguarded. Reached by running ./scripts/swap-setup.sh (post-implementation step). Fix: headroom check before restart, skip restart (conf takes effect next boot) when it or retirement fails; rewrite the line-187 comment. Unverified live: zram-generator not yet installed.",
+      "refs": [
+        "scripts/swap-setup.sh"
+      ]
     }
   ]
 }
