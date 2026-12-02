@@ -7,27 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### chore/config-updates — 2026-12-02T13:44
+## [0.4.5] - 2026-12-02
 
-#### Changed
-
-- `.bashrc`: prepends `~/.pi/agent/bin` to `PATH` when the directory exists (via `$HOME`, as an `if` so a missing dir doesn't leave a non-zero status for the first prompt).
+### Changed
+- `.bashrc`: prepends `~/.pi/agent/bin` to `PATH` when the directory exists (written with `$HOME`, and as an `if` so a missing dir doesn't leave a non-zero status for the first prompt).
 - `.gitconfig`: `init.defaultRefFormat = reftable` for new repos (git ≥ 2.45; older versions ignore it).
-- Toolkit: `lean-context` feature enabled; `statusLine` repointed to `.claude/tools/statusline/statusline.sh` (the old path was missing); retired env `CLAUDE_CODE_ADAPTIVE_THINKING`, dead `ask` duplicates of `allow`/`deny`, stale `claude-toolkit`/`ct-okf` allows, retired toolkit entries and the `skill-facts` plugin dropped; stale `exclude` entries and the unread `.claude-toolkit-ignore` removed. git merge/rebase/reset/pull/push and gh pr create/comment/edit no longer prompt.
+- Toolkit: `lean-context` feature enabled; `statusLine` repointed to `.claude/tools/statusline/statusline.sh` (the old path was missing); the retired `CLAUDE_CODE_ADAPTIVE_THINKING` env, dead `ask` duplicates of `allow`/`deny`, stale `claude-toolkit`/`ct-okf` allows, retired toolkit entries and the `skill-facts` plugin dropped; stale `exclude` entries and the unread `.claude-toolkit-ignore` removed. git merge/rebase/reset/pull/push and gh pr create/comment/edit no longer prompt.
+- `.claude-toolkit.json`: `landing.verify` set to `make lint && make test`, the gate `ct release prep` runs.
+- `BACKLOG.json` migrated to the current backlog format: `relates_to` dropped (the depends-on link is now `bitwarden-cli-setup` blocked on `new-machine-tools`; soft links moved into notes), free-text sources prefixed `legacy:`.
 
-#### Notes
-
-- A machine-specific `url.insteadOf` rewrite for the work GitHub account was kept out of the tracked `.gitconfig`; it lives in `~/.gitconfig.local`.
-
-### chore/config-updates — 2026-12-02T13:49
-
-#### Fixed
-
+### Fixed
 - `install.sh`: sets `core.excludesfile` only when unset. Unconditionally, `git config --global` wrote through the `~/.gitconfig` symlink and replaced the tracked `~/.gitignore_global` with an absolute path.
 
-#### Changed
-
-- `BACKLOG.json` migrated to the current backlog format: `relates_to` dropped (the depends-on link is now `bitwarden-cli-setup` blocked on `new-machine-tools`; soft links moved into notes), free-text sources prefixed `legacy:`.
+### Notes
+- A machine-specific `url.insteadOf` rewrite for the work GitHub account stays out of the tracked `.gitconfig`, in `~/.gitconfig.local`.
 
 ## [0.4.4] - 2026-10-30
 
