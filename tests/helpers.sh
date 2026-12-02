@@ -121,6 +121,14 @@ stub_path() {
     printf '#!/bin/sh\nprintf "%%s\\n" "JetBrainsMono Nerd Font" "FiraCode Nerd Font"\n' \
         > "$STUB/fc-list"
     chmod +x "$STUB/fc-list"
+
+    # systemctl must report units inactive: swap-setup.sh's setup_zram returns
+    # early while `is-active zramswap.service` succeeds, and a blanket exit 0
+    # would skip its conf install and headroom-gated restart. is-enabled stays
+    # 0 so install.sh's enable steps keep early-returning.
+    # shellcheck disable=SC2016  # $1 belongs to the stub, not this shell
+    printf '#!/bin/sh\n[ "$1" = is-active ] && exit 3\nexit 0\n' > "$STUB/systemctl"
+    chmod +x "$STUB/systemctl"
 }
 
 # Run install.sh fully isolated. Two mechanisms, each necessary:

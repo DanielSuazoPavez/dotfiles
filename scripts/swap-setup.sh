@@ -170,7 +170,7 @@ setup_zram() {
     esac
 
     # With a conf present, zram-generator claims zram0 at boot while a
-    # still-enabled zramswap does too. Withhold the conf until it is retired.
+    # still-active zramswap does too. Withhold the conf until it is retired.
     if systemctl is-active --quiet zramswap.service; then
         echo "  - zramswap still owns zram0; zram conf not installed — re-run once it is retired."
         return 0
