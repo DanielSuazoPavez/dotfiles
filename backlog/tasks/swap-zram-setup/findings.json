@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "next_id": 1,
+  "next_finding_n": 1,
+  "rereviewed": 0,
+  "prior": [],
+  "probes": [],
+  "deferred": [
+    {
+      "path": "scripts/swap-setup.sh:126",
+      "summary": "gate retirement on systemctl is-enabled/is-active zramswap.service instead of the unit file existing",
+      "kind": "gap",
+      "tag": "manual",
+      "severity": "Low",
+      "verify": "line 126 tests only the unit file, which outlives the service on apt (zram-tools is never removed) and after a failed zypper remove, so re-runs re-measure the generator's own zram0",
+      "commit": "5dcddb1e48d3776f930036ec08d99f55a131adfa",
+      "round": 0,
+      "phase": "manual",
+      "level": "medium"
+    },
+    {
+      "path": "scripts/swap-setup.sh:125",
+      "summary": "add a test that feeds retire_zram_service a fake /proc/swaps and /proc/meminfo and asserts it refuses below 2x headroom",
+      "kind": "gap",
+      "tag": "manual",
+      "severity": "Low",
+      "verify": "test changes are fixture-only (helpers.sh answer stream, test_install.sh category list)",
+      "commit": "5dcddb1e48d3776f930036ec08d99f55a131adfa",
+      "round": 0,
+      "phase": "manual",
+      "level": "medium"
+    },
+    {
+      "path": "scripts/swap-setup.sh:170",
+      "summary": "run the headroom check before the restart and skip the restart when it fails or when retirement failed",
+      "kind": "flagged",
+      "tag": "manual",
+      "severity": "High",
+      "scenario": "low memory, retirement refuses, setup_zram restarts systemd-zram-setup@zram0, Requires= on dev-zram0.swap stops it, swapoff /dev/zram0 under pressure",
+      "commit": "5dcddb1e48d3776f930036ec08d99f55a131adfa",
+      "round": 0,
+      "phase": "manual",
+      "level": "medium"
+    },
+    {
+      "path": "scripts/swap-setup.sh:187",
+      "summary": "say the restart swapoffs zram0 and is guarded by the same headroom check",
+      "kind": "flagged",
+      "tag": "manual",
+      "severity": "Medium",
+      "scenario": "comment claims a busy zram0 makes setup fail, but the restart deactivates it first",
+      "commit": "5dcddb1e48d3776f930036ec08d99f55a131adfa",
+      "round": 0,
+      "phase": "manual",
+      "level": "medium"
+    },
+    {
+      "path": "scripts/swap-setup.sh:170",
+      "summary": "run the MemAvailable vs zram0-used headroom check before restarting systemd-zram-setup@zram0.service, or skip the restart while zram0 is active and retire was refused",
+      "kind": "flagged",
+      "tag": "manual",
+      "severity": "Medium",
+      "scenario": "retire is refused for low RAM, or the repo conf changes on a converged machine; setup_zram then restarts the setup unit, which stops dev-zram0.swap and swapoffs zram0 with no memory check, pulling its used pages back into RAM",
+      "commit": "5dcddb1e48d3776f930036ec08d99f55a131adfa",
+      "round": 0,
+      "phase": "manual",
+      "level": "medium"
+    },
+    {
+      "path": "scripts/swap-setup.sh:126",
+      "summary": "gate retirement on whether zramswap.service is still enabled or active rather than only on the unit file existing",
+      "kind": "flagged",
+      "tag": "manual",
+      "severity": "Low",
+      "scenario": "apt machine with zram-tools; after the first run the unit is disabled but its file stays, so later runs check headroom against the generator's zram0, can report \"retire zramswap\" failed, and exit 1",
+      "commit": "5dcddb1e48d3776f930036ec08d99f55a131adfa",
+      "round": 0,
+      "phase": "manual",
+      "level": "medium"
+    }
+  ],
+  "pending": [],
+  "filed": [],
+  "resolved": [],
+  "reviews": [
+    {
+      "commit": "5dcddb1e48d3776f930036ec08d99f55a131adfa",
+      "round": 0,
+      "phase": "manual",
+      "level": "medium",
+      "findings": 6
+    }
+  ]
+}
