@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### feat/swap-zram-setup — 2026-12-02T14:53
+
+#### Added
+
+- `scripts/swap-setup.sh` (install.sh prompt, default N): converges swap to zram via zram-generator at `ram / 2` (`etc/systemd/zram-generator.conf`, copied to `/etc`) plus an 8G swapfile in a `/var/swap` btrfs subvolume at lower priority, with its fstab line. Retires openSUSE's `systemd-zram-service` (zram at 100% of RAM, unconfigurable) only when free RAM is at least twice what zram0 holds. Standalone-runnable to re-apply after a snapper rollback reverts `/etc/fstab`.
+
+#### Changed
+
+- earlyoom override: `-s 25` → `-s 40`. With zram at ram/2 making up ~60% of total swap, 40% free swap trips about when zram is full and the slow disk tier starts; at 25% earlyoom fired only after most of the swap had been used.
+- `CLAUDE.md` names `make lint && make test` as the end-of-implementation check.
+
 ## [0.4.6] - 2026-12-02
 
 ### Fixed
