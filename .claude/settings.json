@@ -21,7 +21,9 @@
     "CLAUDE_TOOLKIT_CLAUDEMD_NESTED_WARN_LINES": "150",
     "CLAUDE_CODE_ADAPTIVE_THINKING": "0",
     "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet",
-    "CLAUDE_TOOLKIT_BACKLOG_NOTES_MAX_CHARS": "1500"
+    "CLAUDE_TOOLKIT_BACKLOG_NOTES_MAX_CHARS": "1500",
+    "CLAUDE_TOOLKIT_UPDATE_CHECK": "1",
+    "CLAUDE_CODE_FORK_SUBAGENT": "0"
   },
   "permissions": {
     "allow": [
@@ -98,7 +100,15 @@
       "Bash(ct-okf query:*)",
       "Bash(ct-okf refresh:*)",
       "Bash(ct-okf show:*)",
-      "Bash(ct-okf validate:*)"
+      "Bash(ct-okf validate:*)",
+      "Bash(git merge:*)",
+      "Bash(git rebase:*)",
+      "Bash(git reset:*)",
+      "Bash(git pull:*)",
+      "Bash(git push:*)",
+      "Bash(gh pr create:*)",
+      "Bash(gh pr comment:*)",
+      "Bash(gh pr edit:*)"
     ],
     "ask": [
       "Bash(claude-toolkit sync:*)",
@@ -173,7 +183,9 @@
       "Bash(aws s3 cp:*)",
       "Bash(aws s3 sync:*)",
       "Bash(aws s3 mv:*)",
-      "Bash(gh gist create:*)"
+      "Bash(gh gist create:*)",
+      "Bash(git branch -d:*)",
+      "Bash(git branch --delete:*)"
     ],
     "deny": [
       "NotebookEdit",
@@ -210,7 +222,84 @@
       "Bash(git remote set-head:*)",
       "Bash(git remote set-branches:*)",
       "Bash(git remote prune:*)",
-      "Bash(git remote update:*)"
+      "Bash(git remote update:*)",
+      "Bash(ct sync --self:*)",
+      "Bash(ct sync *--self*)",
+      "Bash(*/ct sync *--self*)",
+      "Bash(uv run ct sync *--self*)",
+      "Bash(ct init:*)",
+      "Bash(*/ct init)",
+      "Bash(*/ct init *)",
+      "Bash(uv run ct init)",
+      "Bash(uv run ct init *)",
+      "Bash(ct machine:*)",
+      "Bash(*/ct machine)",
+      "Bash(*/ct machine *)",
+      "Bash(uv run ct machine)",
+      "Bash(uv run ct machine *)",
+      "Bash(ct update:*)",
+      "Bash(*/ct update)",
+      "Bash(*/ct update *)",
+      "Bash(uv run ct update)",
+      "Bash(uv run ct update *)",
+      "Bash(gh pr merge:*)",
+      "Bash(gh pr close:*)",
+      "Bash(gh pr review:*)",
+      "Bash(gh pr reopen:*)",
+      "Bash(gh pr ready:*)",
+      "Bash(gh issue create:*)",
+      "Bash(gh issue close:*)",
+      "Bash(gh issue comment:*)",
+      "Bash(gh issue edit:*)",
+      "Bash(gh issue reopen:*)",
+      "Bash(gh issue delete:*)",
+      "Bash(gh issue transfer:*)",
+      "Bash(gh issue pin:*)",
+      "Bash(gh issue unpin:*)",
+      "Bash(gh issue lock:*)",
+      "Bash(gh issue unlock:*)",
+      "Bash(gh release create:*)",
+      "Bash(gh release edit:*)",
+      "Bash(gh release delete:*)",
+      "Bash(gh release upload:*)",
+      "Bash(gh release download:*)",
+      "Bash(gh repo create:*)",
+      "Bash(gh repo delete:*)",
+      "Bash(gh repo rename:*)",
+      "Bash(gh repo archive:*)",
+      "Bash(gh repo unarchive:*)",
+      "Bash(gh repo edit:*)",
+      "Bash(gh repo set-default:*)",
+      "Bash(gh repo fork:*)",
+      "Bash(gh repo sync:*)",
+      "Bash(gh repo deploy-key:*)",
+      "Bash(gh secret set:*)",
+      "Bash(gh secret delete:*)",
+      "Bash(gh variable set:*)",
+      "Bash(gh variable delete:*)",
+      "Bash(gh workflow run:*)",
+      "Bash(gh workflow enable:*)",
+      "Bash(gh workflow disable:*)",
+      "Bash(gh auth login:*)",
+      "Bash(gh auth logout:*)",
+      "Bash(gh auth refresh:*)",
+      "Bash(gh auth setup-git:*)",
+      "Bash(gh ssh-key add:*)",
+      "Bash(gh api:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)",
+      "Bash(rsync:*)",
+      "Bash(npm publish:*)",
+      "Bash(twine upload:*)",
+      "Bash(docker push:*)",
+      "Bash(terraform apply:*)",
+      "Bash(kubectl apply:*)",
+      "Bash(aws s3 cp:*)",
+      "Bash(aws s3 sync:*)",
+      "Bash(aws s3 mv:*)",
+      "Bash(gh gist create:*)"
     ]
   },
   "hooks": {
@@ -310,6 +399,10 @@
           {
             "type": "command",
             "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/record-branch-base.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/cycle-receipts.sh\""
           }
         ]
       },
@@ -331,6 +424,15 @@
           {
             "type": "command",
             "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/zellij-tab-status.sh\""
+          }
+        ]
+      },
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/skill-facts.sh\""
           }
         ]
       }
@@ -445,6 +547,16 @@
           {
             "type": "command",
             "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/log-events.sh\""
+          }
+        ]
+      }
+    ],
+    "UserPromptExpansion": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/skill-facts.sh\""
           }
         ]
       }
