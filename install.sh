@@ -488,6 +488,7 @@ INSTALL_CLAUDE=false
 INSTALL_KDE=false
 INSTALL_KDECONNECT=false
 INSTALL_EARLYOOM=false
+INSTALL_SWAP=false
 
 if prompt_category "Starship prompt" "y"; then
     INSTALL_STARSHIP=true
@@ -516,6 +517,12 @@ fi
 
 if prompt_category "earlyoom (kill runaway processes before the system freezes)" "y"; then
     INSTALL_EARLYOOM=true
+fi
+
+# Defaults to no: writes /etc/fstab, removes/installs packages and changes
+# live swap devices — a machine-level choice, not a dotfiles default.
+if prompt_category "Swap (zram + btrfs swapfile)" "n"; then
+    INSTALL_SWAP=true
 fi
 
 if prompt_category "Runtimes (uv, node, docker)" "y"; then
@@ -616,6 +623,15 @@ if [ "$INSTALL_EARLYOOM" = true ]; then
     echo "Installing earlyoom..."
     run_install install_earlyoom
     run_install configure_earlyoom
+fi
+
+# Swap. Delegated to scripts/swap-setup.sh, like KDE settings: it converges
+# system state and stays runnable on its own to re-apply after a snapper
+# rollback reverts /etc/fstab.
+if [ "$INSTALL_SWAP" = true ]; then
+    echo "Installing swap..."
+    install_swap() { "$DOTFILES_DIR/scripts/swap-setup.sh"; }
+    run_install install_swap
 fi
 
 # Runtimes
