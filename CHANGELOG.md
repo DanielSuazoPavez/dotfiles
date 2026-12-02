@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- `scripts/swap-setup.sh`: a zram conf change no longer restarts `systemd-zram-setup@zram0` unguarded. The restart stops `dev-zram0.swap` (it `Requires=` the setup unit), swapoffing zram0, so it is now gated on the same free-RAM check as the zramswap retirement (`zram0_has_headroom`); when RAM is short the conf is installed and takes effect on next boot. The conf is also withheld while `zramswap.service` is still active, so zram-generator and zramswap never both claim zram0 at boot.
+
 ## [0.5.0] - 2026-12-02
 
 ### Added
