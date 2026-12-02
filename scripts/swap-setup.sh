@@ -122,15 +122,21 @@ setup_swapfile() {
 # RAM — so refuse unless there is clear headroom.
 # ============================================================================
 
-retire_zram_service() {
-    [ -e /usr/lib/systemd/system/zramswap.service ] || return 0
-
+# True when MemAvailable exceeds twice what zram0 holds — enough to drain
+# it with a swapoff without stalling the machine.
+zram0_has_headroom() {
     local used_kb avail_kb
     used_kb=$(awk '$1=="/dev/zram0"{print $4}' /proc/swaps)
     used_kb=${used_kb:-0}
     avail_kb=$(awk '$1=="MemAvailable:"{print $2}' /proc/meminfo)
     avail_kb=${avail_kb:-0}
-    if [ "$avail_kb" -le $((2 * used_kb)) ]; then
+    [ "$avail_kb" -gt $((2 * used_kb)) ]
+}
+
+retire_zram_service() {
+    [ -e /usr/lib/systemd/system/zramswap.service ] || return 0
+
+    if ! zram0_has_headroom; then
         echo "  ! not enough free RAM to drain zram0 safely; re-run when memory is free."
         return 1
     fi
@@ -163,10 +169,27 @@ setup_zram() {
             ;;
     esac
 
+    # With a conf present, zram-generator claims zram0 at boot while a
+    # still-active zramswap does too. Withhold the conf until it is retired.
+    if systemctl is-active --quiet zramswap.service; then
+        echo "  - zramswap still owns zram0; zram conf not installed — re-run once it is retired."
+        return 0
+    fi
+
     # cmp keeps re-runs sudo-free once the conf is in place.
     if ! cmp -s "$ZRAM_SRC" "$ZRAM_DEST"; then
         try_sudo install -D -m 644 "$ZRAM_SRC" "$ZRAM_DEST" || return 1
         try_sudo systemctl daemon-reload || return 1
+        if ! grep -q '^/dev/zram0 ' /proc/swaps; then
+            try_sudo systemctl start systemd-zram-setup@zram0.service || return 1
+            return 0
+        fi
+        # Restarting the setup unit stops dev-zram0.swap (Requires=), which
+        # swapoffs zram0 — same risk retire_zram_service guards against.
+        if ! zram0_has_headroom; then
+            echo "  - zram conf updated; not enough free RAM to restart zram0 — takes effect on next boot."
+            return 0
+        fi
         try_sudo systemctl restart systemd-zram-setup@zram0.service || return 1
         return 0
     fi
@@ -184,8 +207,10 @@ echo "Configuring swap..."
 
 run_step "swapfile" setup_swapfile
 run_step "retire zramswap" retire_zram_service
-# Runs even if the retirement failed: the conf copy is idempotent, and a busy
-# zram0 makes systemd-zram-setup@zram0 fail, which is recorded, not fatal.
+# Runs even if the retirement failed: setup_zram withholds the conf while
+# zramswap still owns zram0, and gates the restart (which swapoffs zram0 via
+# dev-zram0.swap's Requires=) on the same headroom check — a skipped restart
+# takes effect on next boot.
 run_step "zram" setup_zram
 
 # ============================================================================
