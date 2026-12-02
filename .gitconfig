@@ -5,11 +5,14 @@
     defaultRefFormat = reftable
 [credential]
     helper = cache
-[credential "https://github.com"]
-    helper =
-    helper = !gh auth git-credential
-[credential "https://gist.github.com"]
-    helper =
-    helper = !gh auth git-credential
+# Machine-local identity + work-tree includeIfs. Must stay ABOVE the url block:
+# on equal-length insteadOf matches git takes the first rule defined, so the
+# work rules (github-raiz, github-blumar) only win if they load before hata's.
 [include]
     path = ~/.gitconfig.local
+# SSH for every GitHub write. HTTPS fetches stay anonymous (public clones,
+# plugin managers, pip/go installs work without keys); pushes go via the SSH
+# alias. No gh credential helper — auth is the key, never gh's active account.
+[url "git@github-hata:"]
+    insteadOf = git@github.com:
+    pushInsteadOf = https://github.com/
