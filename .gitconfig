@@ -2,6 +2,7 @@
     excludesfile = ~/.gitignore_global
 [init]
     defaultBranch = main
+    defaultRefFormat = reftable
 [credential]
     helper = cache
 [credential "https://github.com"]
