@@ -19,6 +19,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - A machine-specific `url.insteadOf` rewrite for the work GitHub account was kept out of the tracked `.gitconfig`; it lives in `~/.gitconfig.local`.
 
+### chore/config-updates — 2026-12-02T13:49
+
+#### Fixed
+
+- `install.sh`: sets `core.excludesfile` only when unset. Unconditionally, `git config --global` wrote through the `~/.gitconfig` symlink and replaced the tracked `~/.gitignore_global` with an absolute path.
+
+#### Changed
+
+- `BACKLOG.json` migrated to the current backlog format: `relates_to` dropped (the depends-on link is now `bitwarden-cli-setup` blocked on `new-machine-tools`; soft links moved into notes), free-text sources prefixed `legacy:`.
+
 ## [0.4.4] - 2026-10-30
 
 ### Added

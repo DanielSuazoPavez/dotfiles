@@ -666,7 +666,10 @@ link_groups
 
 # Must follow link_groups: .gitignore_global is a core symlink and this guard
 # uses -f, so on a first-ever install the file does not exist until linking runs.
-if [ -f "$HOME/.gitignore_global" ]; then
+# Only when unset: the linked .gitconfig already carries it, and an unconditional
+# `git config --global` writes through that symlink, replacing the tracked
+# `~/.gitignore_global` with this user's absolute path.
+if [ -f "$HOME/.gitignore_global" ] && ! git config --global --get core.excludesfile > /dev/null; then
     git config --global core.excludesfile ~/.gitignore_global
 fi
 
