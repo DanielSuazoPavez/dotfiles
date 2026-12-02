@@ -16,5 +16,8 @@
     ".claude/rules/config/env-vars.md",
     ".claude/rules/config/execution.md",
     ".claude/rules/config/permissions-config.md"
-  ]
+  ],
+  "landing": {
+    "verify": "make lint && make test"
+  }
 }
