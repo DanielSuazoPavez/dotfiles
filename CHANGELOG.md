@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### chore/config-updates — 2026-12-02T13:44
+
+#### Changed
+
+- `.bashrc`: prepends `~/.pi/agent/bin` to `PATH` when the directory exists (via `$HOME`, as an `if` so a missing dir doesn't leave a non-zero status for the first prompt).
+- `.gitconfig`: `init.defaultRefFormat = reftable` for new repos (git ≥ 2.45; older versions ignore it).
+- Toolkit: `lean-context` feature enabled; `statusLine` repointed to `.claude/tools/statusline/statusline.sh` (the old path was missing); retired env `CLAUDE_CODE_ADAPTIVE_THINKING`, dead `ask` duplicates of `allow`/`deny`, stale `claude-toolkit`/`ct-okf` allows, retired toolkit entries and the `skill-facts` plugin dropped; stale `exclude` entries and the unread `.claude-toolkit-ignore` removed. git merge/rebase/reset/pull/push and gh pr create/comment/edit no longer prompt.
+
+#### Notes
+
+- A machine-specific `url.insteadOf` rewrite for the work GitHub account was kept out of the tracked `.gitconfig`; it lives in `~/.gitconfig.local`.
+
 ## [0.4.4] - 2026-10-30
 
 ### Added
