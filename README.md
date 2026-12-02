@@ -31,6 +31,7 @@ inline where root is needed.
 | Runtimes (prompt, default Y) | uv, node, docker |
 | Optional (prompt, default Y) | Claude Code (+ playwright chromium) |
 | System (prompt, default Y) | earlyoom (kills runaway processes, preferring Python, before a freeze) |
+| System (prompt, default N) | swap: zram (zram-generator, ram/2) + 8G btrfs swapfile via `scripts/swap-setup.sh` |
 | Desktop (prompt, default N) | KDE settings: dark theme, us/altgr-intl keyboard; WirePlumber camera fix |
 | Doc-only (see [BOOTSTRAP.md](docs/BOOTSTRAP.md)) | rust, go |
 
@@ -46,6 +47,7 @@ inline where root is needed.
 - **Data CLI**: duckdb (csv/json/parquet/xlsx from the shell) — [reference](docs/DUCKDB-REFERENCE.md)
 - **Desktop (KDE)**: dark theme + keyboard layout via `scripts/kde-setup.sh` — [setup](docs/BOOTSTRAP.md)
 - **Memory**: earlyoom with a dotfiles override (`etc/systemd/system/earlyoom.service.d/`, copied to `/etc`)
+- **Swap**: zram first tier + btrfs swapfile in a `/var/swap` subvolume via `scripts/swap-setup.sh` (re-run after a snapper rollback)
 - **Audio/video**: WirePlumber drop-in disabling the libcamera monitor (fixes browser calls losing A/V); `audiofix` alias restarts the PipeWire stack
 
 ## Related Projects
