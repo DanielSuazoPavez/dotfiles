@@ -109,3 +109,6 @@ export VISUAL=nvim
 
 # AWS Vault - use encrypted file backend instead of KWallet
 export AWS_VAULT_BACKEND=file
+
+# Pi agent (if installed)
+if [ -d "$HOME/.pi/agent/bin" ]; then export PATH="$HOME/.pi/agent/bin:$PATH"; fi
