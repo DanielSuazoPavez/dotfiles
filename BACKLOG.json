@@ -1,25 +1,15 @@
 {
   "arcs": {},
-  "scopes": {
-    "install": "install.sh / uninstall.sh bootstrap scripts",
-    "config": "tool config files (shell, git, nvim, zellij, etc.)",
-    "repo": "repo hygiene, docs, structure"
-  },
   "current_goal": "Bootstrap kit for a fresh Linux/WSL machine: clone, run install.sh, done.",
   "tasks": [
     {
       "id": "nvim-lazygit",
       "priority": "P2",
       "title": "Install lazygit + wire into nvim and broot",
-      "scope": [
-        "config",
-        "install"
-      ],
-      "status": "idea",
       "created_at": "2026-07-22",
       "updated_at": "2026-07-23",
       "notes": "Researched 2026-07-23. Two consumers: (1) nvim plugin \u2014 value narrowed to interactive rebase, partial staging, history browse/cherry-pick; everything else covered by alt+f/delegation. (2) broot: conf.hjson already defines a Ctrl-g verb ('lazygit --path {directory}') that errors harmlessly until lazygit is installed. Shared prereq: add install_lazygit to CLI-extras (packaged on zypper; Ubuntu needs a release binary/PPA). LIGHT scope. Deferred for now. See references.",
-      "references": [
+      "refs": [
         "output/claude-toolkit/analysis/20260723T1326__research-task__nvim-lazygit.md"
       ]
     },
@@ -27,10 +17,6 @@
       "id": "telescope-fzf-native",
       "priority": "P3",
       "title": "Consider telescope-fzf-native for faster fuzzy sorting",
-      "scope": [
-        "config"
-      ],
-      "status": "idea",
       "created_at": "2026-07-23",
       "updated_at": "2026-07-23",
       "notes": "C-compiled sorter (needs 'make' at build time); enables fzf syntax ('exact, ^prefix, suffix$). Nice-to-have speed boost over default Lua sorter; evaluate if telescope filtering feels slow."
@@ -39,112 +25,67 @@
       "id": "new-machine-tools",
       "priority": "P1",
       "title": "Document GUI/desktop tools wanted on every new machine",
-      "scope": [
-        "repo"
-      ],
-      "status": "idea",
       "created_at": "2026-07-27",
       "updated_at": "2026-08-16",
-      "notes": "Gap between 'configs symlinked' and 'machine actually ready'. Start as docs/tools.md (tool, why, install command per package manager) rather than install.sh logic \u2014 package names differ across zypper/apt/pacman, flatpak-vs-native is a per-machine call, and install.sh assuming a package manager cuts against the minimal-dependencies principle. Promote into the installer later if the list stabilizes. Two sections: CLI half is natively packaged and scriptable, GUI stays a per-machine judgment call. GUI settled on DBeaver (flatpak); S3 GUI slot resolved as 'no GUI needed'. CLI half (aws-vault, rclone, duckdb) installed and working as of 2026-07-28. Added 2026-08-16 from bitwarden-cli-setup research: rustup + rbw (Bitwarden CLI) \u2014 binaries owned here, usage guidance stays with that task.\n\nSee: output/claude-toolkit/backlog-notes/new-machine-tools.md",
-      "relates_to": [
-        "nvim-lazygit:relates-to"
-      ]
+      "notes": "Gap between 'configs symlinked' and 'machine actually ready'. Start as docs/tools.md (tool, why, install command per package manager) rather than install.sh logic \u2014 package names differ across zypper/apt/pacman, flatpak-vs-native is a per-machine call, and install.sh assuming a package manager cuts against the minimal-dependencies principle. Promote into the installer later if the list stabilizes. Two sections: CLI half is natively packaged and scriptable, GUI stays a per-machine judgment call. GUI settled on DBeaver (flatpak); S3 GUI slot resolved as 'no GUI needed'. CLI half (aws-vault, rclone, duckdb) installed and working as of 2026-07-28. Added 2026-08-16 from bitwarden-cli-setup research: rustup + rbw (Bitwarden CLI) \u2014 binaries owned here, usage guidance stays with that task.\n\nSee: output/claude-toolkit/backlog-notes/new-machine-tools.md\n\nRelated: nvim-lazygit"
     },
     {
       "id": "machine-bootstrap",
       "priority": "P1",
       "title": "Split bootstrap into private repo depending on public dotfiles",
-      "scope": [
-        "repo",
-        "install"
-      ],
-      "status": "idea",
       "created_at": "2026-07-27",
       "updated_at": "2026-10-28",
-      "notes": "Two repos along a privacy line, dependency points one way only: PUBLIC dotfiles (configs, symlinks, install.sh - self-contained, useful to a stranger, never learns bootstrap exists) <- PRIVATE bootstrap (clones dotfiles, runs ./install.sh, then packages + private repos + per-repo setup). Keeps dotfiles genuinely publishable rather than publishable-with-holes, and confines the non-idempotent cloning/setup mess to the private repo so install.sh keeps its symlink-only idempotency. Confirmed as the right home for machine-provisioning concerns (incl. gaming) by the 2026-08-05 Nitro build, and for agent CLI tooling (herdr + pi) on 2026-08-07 - pi is npm-global and would break install.sh's minimal-dependency rule. Install commands and setup gotchas for both are in the brief. Also the terraform CLI (2026-10-28): nvim's terraformls formats via `terraform fmt`, so format-on-save for .tf is a no-op without it; terraform-ls/tflint themselves come from mason.",
-      "relates_to": [
-        "new-machine-tools:relates-to"
-      ]
+      "notes": "Two repos along a privacy line, dependency points one way only: PUBLIC dotfiles (configs, symlinks, install.sh - self-contained, useful to a stranger, never learns bootstrap exists) <- PRIVATE bootstrap (clones dotfiles, runs ./install.sh, then packages + private repos + per-repo setup). Keeps dotfiles genuinely publishable rather than publishable-with-holes, and confines the non-idempotent cloning/setup mess to the private repo so install.sh keeps its symlink-only idempotency. Confirmed as the right home for machine-provisioning concerns (incl. gaming) by the 2026-08-05 Nitro build, and for agent CLI tooling (herdr + pi) on 2026-08-07 - pi is npm-global and would break install.sh's minimal-dependency rule. Install commands and setup gotchas for both are in the brief. Also the terraform CLI (2026-10-28): nvim's terraformls formats via `terraform fmt`, so format-on-save for .tf is a no-op without it; terraform-ls/tflint themselves come from mason.\n\nRelated: new-machine-tools"
     },
     {
       "id": "bitwarden-cli-setup",
       "priority": "P1",
       "title": "Set up Bitwarden CLI for personal credentials",
-      "scope": [
-        "repo"
-      ],
-      "status": "idea",
       "created_at": "2026-07-28",
-      "updated_at": "2026-08-16",
+      "updated_at": "2026-12-02",
       "notes": "Bitwarden is already the password manager in use on Windows and phone; this is about getting it usable from the Linux CLI. Open decision: official 'bw' (Node, npm install -g @bitwarden/cli or native binary from releases - check 'zypper se bitwarden', likely not in openSUSE repos) vs 'rbw' (unofficial Rust client, much faster, has an unlock agent so you are not re-entering the master password constantly; third-party client for the password vault, which is its own trust call). Official bw is required for anything touching org/admin operations. Session handling is the main friction: bw needs BW_SESSION exported and it expires - do NOT put it in .bashrc, it is a live vault-unlock token. Distinct from aws-vault, which stays as-is for AWS only.",
-      "relates_to": [
-        "new-machine-tools:depends-on"
+      "blocked_on": [
+        "new-machine-tools"
       ]
     },
     {
       "id": "bitwarden-programmatic",
       "priority": "P2",
       "title": "Explore Bitwarden CLI for programmatic secret retrieval",
-      "scope": [
-        "repo"
-      ],
-      "status": "idea",
       "created_at": "2026-07-28",
       "updated_at": "2026-07-28",
-      "notes": "Direction, not a settled plan: use the Bitwarden CLI as a general secret-retrieval layer in scripts instead of scattering tokens across dotfiles and .env files. Shape is 'bw get password NAME' / 'bw get item NAME | jq' inline at the point of use. Depends on bitwarden-cli-setup landing first (client choice + session/agent handling). Two habits worth establishing up front: never persist BW_SESSION in shell init, and prefer passing secrets inline to the single command that needs them over 'export TOKEN=$(bw get ...)', which exposes them to every child process - same reasoning as 'aws-vault exec'. Bitwarden could also be the source of truth for the AWS key (it syncs to phone/Windows, ~/.awsvault/keys never will), seeding 'aws-vault add' - but Bitwarden should NOT be in the hot path for AWS, since that would trade away aws-vault's short-lived STS sessions for a long-lived key in the environment.",
-      "relates_to": [
-        "bitwarden-cli-setup:relates-to"
-      ]
+      "notes": "Direction, not a settled plan: use the Bitwarden CLI as a general secret-retrieval layer in scripts instead of scattering tokens across dotfiles and .env files. Shape is 'bw get password NAME' / 'bw get item NAME | jq' inline at the point of use. Depends on bitwarden-cli-setup landing first (client choice + session/agent handling). Two habits worth establishing up front: never persist BW_SESSION in shell init, and prefer passing secrets inline to the single command that needs them over 'export TOKEN=$(bw get ...)', which exposes them to every child process - same reasoning as 'aws-vault exec'. Bitwarden could also be the source of truth for the AWS key (it syncs to phone/Windows, ~/.awsvault/keys never will), seeding 'aws-vault add' - but Bitwarden should NOT be in the hot path for AWS, since that would trade away aws-vault's short-lived STS sessions for a long-lived key in the environment.\n\nRelated: bitwarden-cli-setup"
     },
     {
       "id": "headless-install-flag",
       "priority": "P3",
       "title": "Restore headless install support via explicit --headless flag",
-      "scope": [
-        "install"
-      ],
-      "status": "idea",
       "created_at": "2026-08-02",
       "updated_at": "2026-08-02",
-      "source": "v0.1.21 accepted regression",
+      "source": "legacy:v0.1.21 accepted regression",
       "notes": "v0.1.21 removed $DISPLAY/$WAYLAND_DISPLAY headless detection, so Ghostty and Nerd Fonts are now unconditional prompts \u2014 an install on a display-less machine (SSH, container, CI) installs a terminal emulator and fonts nothing can render. Accepted deliberately: no headless targets remain since the move off WSL, and the sniffing was a third encoding of group gating competing with GROUP_FLAGS. Revisit when a real headless target reappears; the fix is an explicit --headless flag or INSTALL_GUI=false, never restored environment sniffing (identity.md and README now state that as policy). Note the suite has no headless path anymore, so this costs a second prompt-stream fixture with its own accepted_categories assertion.\n\nSee: output/claude-toolkit/backlog-notes/headless-install-flag.md"
     },
     {
       "id": "dual-boot-preflight-check",
       "priority": "P3",
       "title": "Pre-flight hardware check before dual-boot installs",
-      "scope": [
-        "repo"
-      ],
-      "status": "idea",
       "created_at": "2026-08-06",
       "updated_at": "2026-08-06",
-      "notes": "DUAL-BOOT-TUMBLEWEED.md now has a VMD/RST pre-check (Phase -1), but it was written after losing an evening to it on the Nitro \u2014 the guide had no 'inspect the machine before you start' step at all. Worth a short scripted or checklist pre-flight covering the things that silently break an install: storage controller mode (VMD/RST), firmware boot mode, GPU vendor and whether the distro's kernel has a matching driver build, and free space. Script-first applies: this is deterministic inventory, and the same commands ran ad-hoc three times tonight. Blocked on nothing; low priority until a third machine is on the horizon.",
-      "relates_to": [
-        "machine-bootstrap:relates-to"
-      ]
+      "notes": "DUAL-BOOT-TUMBLEWEED.md now has a VMD/RST pre-check (Phase -1), but it was written after losing an evening to it on the Nitro \u2014 the guide had no 'inspect the machine before you start' step at all. Worth a short scripted or checklist pre-flight covering the things that silently break an install: storage controller mode (VMD/RST), firmware boot mode, GPU vendor and whether the distro's kernel has a matching driver build, and free space. Script-first applies: this is deterministic inventory, and the same commands ran ad-hoc three times tonight. Blocked on nothing; low priority until a third machine is on the horizon.\n\nRelated: machine-bootstrap"
     },
     {
       "id": "toolkit-project-root-drift-noise",
       "priority": "P3",
       "title": "setup-toolkit check 8 always flags PROJECT_ROOT as missing",
-      "scope": [
-        "repo"
-      ],
-      "status": "idea",
       "created_at": "2026-08-06",
       "updated_at": "2026-08-06",
-      "source": "wrap-up chore/claude-toolkit-update, 2026-08-05",
+      "source": "legacy:wrap-up chore/claude-toolkit-update, 2026-08-05",
       "notes": "PROJECT_ROOT is set in the gitignored .claude/settings.local.json because Claude Code passes env values through literally (the template's \"$(pwd)\" never expands) and a resolved path in the tracked settings.json would be wrong on every other clone. setup-toolkit-diagnose.py's check 8 only reads settings.json, so it reports MISSING_ENV: PROJECT_ROOT on every run. Recurring false positive that trains us to skim check 8. Fix is upstream in claude-toolkit: have the drift check merge settings.local.json env before diffing against the template, or let a project mark an env key as local-only."
     },
     {
       "id": "kdeconnect-explore",
       "priority": "P2",
       "title": "Explore KDE Connect capabilities",
-      "scope": [
-        "config"
-      ],
-      "status": "planned",
       "created_at": "2026-08-07",
       "updated_at": "2026-08-07",
       "notes": "KDE Connect installed and paired with phone (dotfiles install.sh now has an install_kdeconnect prompt, default no). Follow-up is open-ended exploration: Run Commands plugin (e.g. triggering 'proj'/'projtab' remotely to spin up a Ghostty+zellij session from the phone), remote input, virtual-display/second-screen mode, clipboard sync reliability. Not a scoped task \u2014 capture findings as they surface from actual use."
@@ -153,10 +94,6 @@
       "id": "nvim-chords-new-plugin-source",
       "priority": "P3",
       "title": "Document/automate detection of new nvim setup-table mapping sources",
-      "scope": [
-        "config"
-      ],
-      "status": "idea",
       "created_at": "2026-08-11",
       "updated_at": "2026-08-11",
       "notes": "scripts/_nvim_chords.py's NVIM_SETUP_TABLE_HOOK_LUA hardcodes three patch targets (telescope, neo-tree, cmp). A future plugin adding setup-table-based keybinds (vs vim.keymap.set) is invisible to check-keybind-collisions.py's nvim-vs-zellij check until someone manually adds a fourth TARGETS entry -- nothing flags the gap. Low priority: rare event, and the existing three cover this repo's current setup-table plugins."
@@ -165,10 +102,6 @@
       "id": "nvim-ts-folding-helper",
       "priority": "P3",
       "title": "Factor the duplicated treesitter fold block into a shared helper",
-      "scope": [
-        "config"
-      ],
-      "status": "idea",
       "created_at": "2026-08-16",
       "updated_at": "2026-08-16",
       "notes": "Five ftplugins now carry the same four fold lines verbatim (json, markdown, sh, python, yaml in .config/nvim/after/ftplugin/). A change to fold defaults must touch all five and nothing enforces that. Option: lua/ts-folding.lua exposing enable(), each ftplugin calling require('ts-folding').enable(). Deliberately deferred during nvim-folding-sh-py (user chose one file per type 'for now'); five copies is roughly where the refactor starts earning itself."
@@ -177,10 +110,6 @@
       "id": "nvim-keymap-docs-drift",
       "priority": "P3",
       "title": "check-keymap-docs.py reports stale za/zc/zo in NVIM-REFERENCE.md",
-      "scope": [
-        "config"
-      ],
-      "status": "idea",
       "created_at": "2026-08-16",
       "updated_at": "2026-08-16",
       "notes": "Pre-existing drift, predates the keybind-mnemonics branch (confirmed by stashing that branch's changes and re-running). check-keymap-docs.py reports za/zc/zo as STALE -- documented in docs/NVIM-REFERENCE.md but not bound as explicit keymaps. They are vim built-ins enabled by foldmethod rather than keymap.set calls, so the checker cannot see them. Either teach the checker about built-in fold keys or adjust how the doc marks them."
@@ -189,10 +118,6 @@
       "id": "keybind-charter-checker",
       "priority": "P3",
       "title": "Semantic checker for the keybind mnemonic charter",
-      "scope": [
-        "repo"
-      ],
-      "status": "idea",
       "created_at": "2026-08-16",
       "updated_at": "2026-08-16",
       "notes": "Deferred from the keybind-mnemonics branch by user decision. docs/KEYBIND-MNEMONICS.md defines a core letter set (h/j/k/l, r, n, x) that nothing enforces automatically -- check-keybind-collisions.py covers overlap, check-keymap-docs.py covers key-set drift, neither covers meaning. A checker would also need to keep the deviation table's file:line citations honest; four of them drifted during this branch's own rebinds and were only caught by a manual sweep. Caveat from .claude/rules/workflow/script-first.md: a script encoding the charter's rules is a second source of truth -- single-source it from the doc or accept the sync burden."
@@ -201,26 +126,18 @@
       "id": "swap-zram-setup",
       "priority": "P3",
       "title": "Automate swap sizing (btrfs swapfile) and optional zram",
-      "scope": [
-        "install"
-      ],
-      "status": "idea",
       "created_at": "2026-10-28",
       "updated_at": "2026-10-28",
-      "source": "user:2026-10-28",
+      "source": "legacy:user:2026-10-28",
       "notes": "Swap was set up by hand on 0.4.3: 8G btrfs swapfile in a /var/swap subvolume (outside snapper snapshots) + fstab line. Not in install.sh. Consider a prompt or script; zram (zram-generator) as a faster first tier. Keep swap modest \u2014 earlyoom needs swap <=25% free to act."
     },
     {
       "id": "bt-headset-hfp-failures",
       "priority": "P3",
       "title": "Investigate WH-CH400 Bluetooth HFP transport failures",
-      "scope": [
-        "config"
-      ],
-      "status": "idea",
       "created_at": "2026-10-28",
       "updated_at": "2026-10-28",
-      "source": "user:2026-10-28",
+      "source": "legacy:user:2026-10-28",
       "notes": "wireplumber logs repeated 'Failure in Bluetooth audio transport' and bluez_output running->error for 00:18:09:D7:7D:6B when switching to headset profile for calls (mic issues). Separate from the libcamera fix in 0.4.3. Candidate: bluez5 roles/codec drop-in, autoswitch settings."
     }
   ]
