@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.6] - 2026-12-02
+
 ### Fixed
 - `.gitconfig`: GitHub auth is SSH-only. The `gh auth git-credential` helper is gone — it handed git the token of gh's *active* account regardless of repo, so pushes from the other account's repos failed with 403. `git@github.com:` URLs and pushes to `https://github.com/` now rewrite to the `github-hata` SSH alias; HTTPS fetches stay anonymous so public clones and plugin managers work without keys. `[include] ~/.gitconfig.local` moved above the rewrite so the work-tree rules (`github-raiz`, `github-blumar`) win: on equal-length matches git takes the first rule defined.
 
