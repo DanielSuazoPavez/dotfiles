@@ -100,6 +100,10 @@ Consequences, in order of how often they bite:
 Note `make test` does not run shellcheck — lint is a commit-time gate, not a
 test-time one.
 
+## Verification
+
+End-of-implementation check for any change: `make lint && make test`.
+
 ## Backlog
 
 - Managed via `claude-toolkit backlog` — do not hand-edit the rendered file.

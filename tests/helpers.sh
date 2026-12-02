@@ -132,7 +132,7 @@ stub_path() {
 #                       real ~/.gitconfig is a symlink into this repo, git
 #                       would otherwise write THROUGH it into the tracked file
 #                       even with HOME redirected
-# Answers: starship, neovim, zellij, zoxide, cli-extras, cron, earlyoom,
+# Answers: starship, neovim, zellij, zoxide, cli-extras, cron, earlyoom, swap,
 # runtimes, claude, ghostty, fonts, kde, kdeconnect, wireplumber. One character per prompt, NO newlines between them —
 # prompt_category uses `read -n 1`, so a separator newline would be consumed as
 # the next prompt's answer (an empty REPLY). That reads as "yes" at a [Y/n]
@@ -147,7 +147,7 @@ stub_path() {
 # assertion in test_install.sh is the only guard against that.
 run_install_sh() {
     env PATH="$STUB:$PATH" HOME="$SCRATCH" GIT_CONFIG_GLOBAL="$WORK/gitconfig" \
-        "$REPO_ROOT/install.sh" <<< $'yyyyyyyyyyyyyy\n' \
+        "$REPO_ROOT/install.sh" <<< $'yyyyyyyyyyyyyyy\n' \
         > "$WORK/install.log" 2>&1
 }
 
