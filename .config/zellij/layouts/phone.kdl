@@ -1,0 +1,20 @@
+// Phone layout: one stack of panes, so the open one gets nearly the whole
+// screen and the others collapse to their title line. Used by the `phonetab`
+// shell fn, which opens one such tab per project in the `phone` session.
+layout {
+    default_tab_template {
+        children
+        pane size=1 borderless=true {
+            plugin location="zellij:compact-bar"
+        }
+    }
+    tab {
+        pane stacked=true {
+            pane name="shell" expanded=true focus=true
+            pane name="roadmap" {
+                command "phone-nvim"
+            }
+            pane name="extra"
+        }
+    }
+}

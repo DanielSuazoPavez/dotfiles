@@ -61,6 +61,51 @@ projtab() {
     fi
 }
 
+# Open the current directory as a tab in the `phone` zellij session, with the
+# single-stack phone layout: shell, BACKLOG.md, extra shell.
+#   - Outside zellij (ssh from the phone): attach to the session and open the tab.
+#   - Inside zellij: open the tab in that session, if a client is attached to it.
+# Two zellij behaviours shape this:
+#   - A tab added before a client attaches is dropped when one does, so the tab
+#     is opened from the background, once the attach below has gone through.
+#   - Inside zellij, `zellij --layout X attach NAME` opens a tab in the CURRENT
+#     session, so the layout goes to `new-tab`, never to `attach`.
+phonetab() {
+    local session="${PHONE_SESSION:-phone}" name
+    name="$(basename "$PWD")"
+    if [ -z "$ZELLIJ" ]; then
+        (_phonetab_open "$session" "$name" "$PWD" 50 &> /dev/null &)
+        (builtin cd ~ && zellij attach --create "$session")
+    elif _phonetab_open "$session" "$name" "$PWD" 1; then
+        echo "phonetab: '$name' is open in session '$session'"
+    else
+        echo "phonetab: nothing is attached to session '$session'; run it from the phone" >&2
+        return 1
+    fi
+}
+
+# _phonetab_open SESSION NAME DIR TRIES: wait up to TRIES * 0.2s for a client,
+# then focus the tab NAME or create it. The first tab of a new session, a shell
+# in ~, is named "home". A status emoji may precede a tab's name ("⚙️ name").
+_phonetab_open() {
+    local session="$1" name="$2" dir="$3" tries="$4" tab
+    until zellij -s "$session" action list-clients 2> /dev/null | tail -n +2 | grep -q .; do
+        tries=$((tries - 1))
+        [ "$tries" -gt 0 ] || return 1
+        sleep 0.2
+    done
+    if zellij -s "$session" action query-tab-names | grep -qx 'Tab #1'; then
+        zellij -s "$session" action rename-tab-by-id 0 home
+    fi
+    tab="$(zellij -s "$session" action query-tab-names |
+        awk -v n="$name" '$0 == n || substr($0, length($0) - length(n)) == " " n { print; exit }')"
+    if [ -n "$tab" ]; then
+        zellij -s "$session" action go-to-tab-name "$tab"
+    else
+        zellij -s "$session" action new-tab --layout phone --cwd "$dir" --name "$name" > /dev/null
+    fi
+}
+
 # Zoxide (smarter cd)
 if command -v zoxide &> /dev/null; then
     alias cd='z'

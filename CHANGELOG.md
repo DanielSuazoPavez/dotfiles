@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `phonetab` shell function and `phone` zellij layout: opens the current directory as a tab in a separate `phone` session, as one stack of shell, `BACKLOG.md` and extra shell, sized for an ssh terminal on a phone. `scripts/phone-nvim` opens the backlog without the neo-tree sidebar.
+
 ## [0.5.1] - 2026-12-02
 
 ### Fixed

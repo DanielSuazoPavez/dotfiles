@@ -127,6 +127,15 @@ automatically to the system clipboard. No keybind needed.
 | `zjka` | Kill all sessions |
 | `proj` | Open **current dir** as a project **session** (nvim + Claude Code + scratch), named after the dir. Create-or-attach. |
 | `projtab` | Same project layout as a **tab** in the current session (or defers to `proj` if outside zellij). |
+| `phonetab` | Opens **current dir** as a tab in the `phone` session, with the `phone` layout. Outside zellij it attaches too; inside, the session must have a client attached. |
+
+## The `phone` layout
+
+Used by `phonetab`, for a terminal on the phone. One stack of three panes:
+**shell**, **roadmap** (`BACKLOG.md` in nvim, no sidebar) and **extra**. The
+open pane fills the screen and the others collapse to their title; `Alt ↑/↓`
+or a tap on a title switches. Tabs use the one-line compact bar.
+The session's first tab, **home**, is a plain shell in `~`.
 
 ## The `project` layout
 
