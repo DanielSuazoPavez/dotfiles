@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Open BACKLOG.md without the sidebar, which would fill a phone screen, else
+# the directory. A bare command for the same restore reason as proj-nvim.
+if [ -f BACKLOG.md ]; then
+    exec nvim BACKLOG.md
+fi
+exec nvim .
