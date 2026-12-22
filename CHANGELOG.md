@@ -8,7 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `phonetab <name>` opens the directory zoxide finds for that name; with no name in `~` it shows zoxide's picker.
+- fzf, installed with the zoxide category: draws the picker for `zi` and `z foo<space><tab>`, and adds Ctrl+R history search. `cd foo<space><tab>` opens the picker too.
 - `phonetab` shell function and `phone` zellij layout: opens the current directory as a tab in a separate `phone` session, as one stack of shell, `BACKLOG.md` and extra shell, sized for an ssh terminal on a phone. `scripts/phone-nvim` opens the backlog without the neo-tree sidebar.
+
+### Fixed
+- `projtab` opened a second tab for a project whose tab carried a status emoji ("⚙️ name"); it now matches the name with or without one.
 
 ## [0.5.1] - 2026-12-02
 

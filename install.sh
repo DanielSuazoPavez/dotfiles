@@ -256,6 +256,13 @@ install_zoxide() {
     fi
 }
 
+# fzf draws zoxide's interactive picker (`zi`, `z foo<space><tab>`).
+install_fzf() {
+    command -v fzf &> /dev/null && return 0
+    echo "  Installing fzf..."
+    pkg_install fzf   # packaged on both distros
+}
+
 install_ripgrep() {
     command -v rg &> /dev/null && return 0
     echo "  Installing ripgrep..."
@@ -599,6 +606,7 @@ fi
 if [ "$INSTALL_ZOXIDE" = true ]; then
     echo "Installing zoxide..."
     run_install install_zoxide
+    run_install install_fzf
 fi
 
 # CLI extras
@@ -704,7 +712,7 @@ echo "Verifying tools..."
 # curl installers drop binaries in ~/.local/bin, which may not be on the
 # script's PATH yet on a fresh machine
 PATH="$HOME/.local/bin:$PATH"
-for tool in starship zellij nvim zoxide rg broot bat trash duckdb; do
+for tool in starship zellij nvim zoxide fzf rg broot bat trash duckdb; do
     if command -v "$tool" &> /dev/null; then
         echo "  + $tool"
     else

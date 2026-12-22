@@ -82,9 +82,20 @@ if command -v starship &> /dev/null; then
     eval "$(starship init bash)"
 fi
 
+# fzf key bindings (Ctrl+R history search). `--bash` needs fzf >= 0.48. Before
+# zoxide: fzf registers its own completion for `cd`, which the next block replaces.
+if fzf --bash &> /dev/null; then
+    eval "$(fzf --bash)"
+fi
+
 # zoxide (smarter cd)
 if command -v zoxide &> /dev/null; then
     eval "$(zoxide init bash)"
+    # `cd` is an alias for `z` (.aliases), but completion is looked up by the typed
+    # name: `cd foo<space><tab>` needs its own entry to open the picker.
+    if declare -F __zoxide_z_complete > /dev/null; then
+        complete -F __zoxide_z_complete -o filenames -- cd
+    fi
 fi
 
 # broot (better tree)
