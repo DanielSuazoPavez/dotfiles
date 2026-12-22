@@ -26,7 +26,7 @@ inline where root is needed.
 
 | Tier | Tools |
 |------|-------|
-| Core (prompt, default Y) | starship, zellij, neovim, zoxide, ripgrep, broot, bat, duckdb |
+| Core (prompt, default Y) | starship, zellij, neovim, zoxide (with fzf), ripgrep, broot, bat, duckdb |
 | Core GUI | ghostty, Nerd Fonts (JetBrainsMono + FiraCode) |
 | Runtimes (prompt, default Y) | uv, node, docker |
 | Optional (prompt, default Y) | Claude Code (+ playwright chromium) |

@@ -41,28 +41,36 @@ proj() {
     zellij --layout project attach "$name" -c
 }
 
+# _tab_named NAME: read tab names on stdin, print the first one that is NAME,
+# with or without the status emoji the Claude hook puts before it ("⚙️ NAME").
+_tab_named() {
+    awk -v n="$1" '$0 == n || substr($0, length($0) - length(n)) == " " n { print; exit }'
+}
+
 # Open the current repo as a project TAB in the current zellij session
 # (project layout: nvim + Claude Code + scratch), named after the dir.
 #   - Outside zellij: defer to `proj` (a project gets its own session).
 #   - Inside zellij:  focus the tab if it already exists, else create it.
 # Run after cd-ing into the repo.
-# Note: running projtab again for the same repo has occasionally produced a
-# duplicate tab instead of focusing the existing one; cause not pinned down
-# (not worth chasing — a stray tab is cheap to close).
 projtab() {
-    local name
+    local name tab
     name="$(basename "$PWD")"
     if [ -z "$ZELLIJ" ]; then
         proj
-    elif zellij action query-tab-names 2>/dev/null | grep -qx "$name"; then
-        zellij action go-to-tab-name "$name"
+        return
+    fi
+    tab="$(zellij action query-tab-names 2> /dev/null | _tab_named "$name")"
+    if [ -n "$tab" ]; then
+        zellij action go-to-tab-name "$tab"
     else
         zellij action new-tab --layout project --cwd "$PWD" --name "$name"
     fi
 }
 
-# Open the current directory as a tab in the `phone` zellij session, with the
-# single-stack phone layout: shell, BACKLOG.md, extra shell.
+# Open a project as a tab in the `phone` zellij session, with the single-stack
+# phone layout: shell, BACKLOG.md, extra shell.
+#   phonetab          the current directory; in ~, pick one from zoxide's list
+#   phonetab dus      the directory zoxide would jump to for "dus"
 #   - Outside zellij (ssh from the phone): attach to the session and open the tab.
 #   - Inside zellij: open the tab in that session, if a client is attached to it.
 # Two zellij behaviours shape this:
@@ -71,12 +79,17 @@ projtab() {
 #   - Inside zellij, `zellij --layout X attach NAME` opens a tab in the CURRENT
 #     session, so the layout goes to `new-tab`, never to `attach`.
 phonetab() {
-    local session="${PHONE_SESSION:-phone}" name
-    name="$(basename "$PWD")"
+    local session="${PHONE_SESSION:-phone}" dir="$PWD" name
+    if [ $# -gt 0 ]; then
+        dir="$(zoxide query -- "$@")" || return
+    elif [ "$PWD" = "$HOME" ]; then
+        dir="$(zoxide query --interactive)" || return
+    fi
+    name="$(basename "$dir")"
     if [ -z "$ZELLIJ" ]; then
-        (_phonetab_open "$session" "$name" "$PWD" 50 &> /dev/null &)
+        (_phonetab_open "$session" "$name" "$dir" 50 &> /dev/null &)
         (builtin cd ~ && zellij attach --create "$session")
-    elif _phonetab_open "$session" "$name" "$PWD" 1; then
+    elif _phonetab_open "$session" "$name" "$dir" 1; then
         echo "phonetab: '$name' is open in session '$session'"
     else
         echo "phonetab: nothing is attached to session '$session'; run it from the phone" >&2
@@ -86,7 +99,7 @@ phonetab() {
 
 # _phonetab_open SESSION NAME DIR TRIES: wait up to TRIES * 0.2s for a client,
 # then focus the tab NAME or create it. The first tab of a new session, a shell
-# in ~, is named "home". A status emoji may precede a tab's name ("⚙️ name").
+# in ~, is named "home".
 _phonetab_open() {
     local session="$1" name="$2" dir="$3" tries="$4" tab
     until zellij -s "$session" action list-clients 2> /dev/null | tail -n +2 | grep -q .; do
@@ -97,8 +110,7 @@ _phonetab_open() {
     if zellij -s "$session" action query-tab-names | grep -qx 'Tab #1'; then
         zellij -s "$session" action rename-tab-by-id 0 home
     fi
-    tab="$(zellij -s "$session" action query-tab-names |
-        awk -v n="$name" '$0 == n || substr($0, length($0) - length(n)) == " " n { print; exit }')"
+    tab="$(zellij -s "$session" action query-tab-names | _tab_named "$name")"
     if [ -n "$tab" ]; then
         zellij -s "$session" action go-to-tab-name "$tab"
     else

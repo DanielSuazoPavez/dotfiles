@@ -109,7 +109,7 @@ scratch_home() {
 # the harness itself needs those.
 stub_path() {
     local t
-    for t in starship zellij nvim zoxide rg broot bat trash duckdb \
+    for t in starship zellij nvim zoxide fzf rg broot bat trash duckdb \
              uv node npm docker claude ghostty crontab systemctl fc-list fc-cache unzip \
              earlyoom sudo; do
         printf '#!/bin/sh\nexit 0\n' > "$STUB/$t"

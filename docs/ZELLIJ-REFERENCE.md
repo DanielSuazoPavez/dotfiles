@@ -127,7 +127,7 @@ automatically to the system clipboard. No keybind needed.
 | `zjka` | Kill all sessions |
 | `proj` | Open **current dir** as a project **session** (nvim + Claude Code + scratch), named after the dir. Create-or-attach. |
 | `projtab` | Same project layout as a **tab** in the current session (or defers to `proj` if outside zellij). |
-| `phonetab` | Opens **current dir** as a tab in the `phone` session, with the `phone` layout. Outside zellij it attaches too; inside, the session must have a client attached. |
+| `phonetab [name]` | Opens **current dir**, or the directory zoxide finds for `name`, as a tab in the `phone` session, with the `phone` layout. Outside zellij it attaches too; inside, the session must have a client attached. In `~` with no name, it shows zoxide's picker. |
 
 ## The `phone` layout
 
